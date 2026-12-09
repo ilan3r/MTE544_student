@@ -23,10 +23,10 @@ class mecanum_kinematics:
         # TODO DONE Part 1: implement the inverse kinematics
         # (body twist -> wheel angular velocities in order).
 
-        u_front_left = (1/self.wheel_radius) * (vx - vy + (-self.lx - self.ly))
-        u_front_right = (1/self.wheel_radius) * (vx + vy + (self.lx + self.ly))
-        u_back_left = (1/self.wheel_radius) * (vx + vy + (-self.lx - self.ly))
-        u_back_right = (1/self.wheel_radius) * (vx - vy + (self.lx + self.ly))
+        u_front_left = (1/self.r) * (vx - vy + w*(-self.lx - self.ly))
+        u_front_right = (1/self.r) * (vx + vy + w*(self.lx + self.ly))
+        u_back_left = (1/self.r) * (vx + vy + w*(-self.lx - self.ly))
+        u_back_right = (1/self.r) * (vx - vy + w*(self.lx + self.ly))
         return np.array([u_front_left, u_front_right, u_back_left, u_back_right], dtype=float)
 
 
