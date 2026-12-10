@@ -2,6 +2,12 @@
 Compare the saved Part 2 eval.csv runs for report Figures 2 and 3.
 this was done using the help of AI, 
 as allowed by Professor on Piazza  (can use AI for plotting only)
+
+to run 
+for figure 2: 
+python3 plot_evals2.py "path/to/PF/csv" "path/to/odom/csv" --save
+for figure 3:
+python3 plot_evals2.py "path/to/PFdefault/csv" "path/to/PFalt1/csv" "path/to/PFalt2/csv" --save
 """
 
 import argparse
@@ -82,13 +88,14 @@ def plot_trajectories(pf_csv, odom_csv, goal):
     ax.set_yticks(range(-4, 5, 2))
 
     # Draw the broad reference lines first so close estimates remain visible.
-    pf_truth, = ax.plot(pf["gt_x"], pf["gt_y"], color=INK, lw=1.15, label="PF ground truth")
-    odom_truth, = ax.plot(odom["gt_x"], odom["gt_y"], color=GREEN, lw=0.775,
-                          linestyle=(0, (5, 2)), label="Odom. ground truth")
-    odom_est, = ax.plot(odom["odom_x"], odom["odom_y"], color=ORANGE, lw=0.525,
-                        linestyle="-.", label="Odom. estimate")
-    pf_est, = ax.plot(pf["loc_x"], pf["loc_y"], color="#009FDA", lw=0.55,
-                      linestyle=":", dash_capstyle="round", label="PF estimate")
+    pf_truth, = ax.plot(pf["gt_x"], pf["gt_y"], color=INK, lw=1.725,
+                        linestyle="-", label="PF ground truth")
+    odom_truth, = ax.plot(odom["gt_x"], odom["gt_y"], color="#D63C78", lw=1.1625,
+                          linestyle="-", label="Odom. ground truth")
+    odom_est, = ax.plot(odom["odom_x"], odom["odom_y"], color="#007747", lw=0.7875,
+                        linestyle=(0, (6, 3)), label="Odom. estimate")
+    pf_est, = ax.plot(pf["loc_x"], pf["loc_y"], color="#009FDA", lw=0.825,
+                      linestyle=(2, (3, 2)), label="PF estimate")
     pf_items = [pf_est, pf_truth]
     odom_items = [odom_est, odom_truth]
 
